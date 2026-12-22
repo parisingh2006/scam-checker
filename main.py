@@ -1,20 +1,54 @@
-# level 2: keyword list + simple risk count
-scam_keywords = ["urgent","click here","otp","lottery","won","prize","blocked","verified","bank","claim"]
+# Level 3: Keyword list + Link & Pattern Checks
 
-message = input("ENTER THE MESSAGE TO BE CHECKED : ").lower()
+scam_keywords = [
+    "urgent",
+    "click here",
+    "otp",
+    "lottery",
+    "won",
+    "prize",
+    "blocked",
+    "verify",
+    "bank",
+    "claim",
+    "kyc",
+    "suspend",
+    "upi",
+    "refund",
+]
 
-found_flags=[]  #as an empty basket
+suspicious_link_patterns = [
+    "http://",
+    "https://",
+    "bit.ly",
+    "tinyurl",
+    ".xyz",
+    ".top",
+    "t.me/",
+    "wa.me/",
+]
 
-for i in scam_keywords:
-    if i in message:
-        found_flags.append(i)
+message = input("Paste the message to check: ").lower()
 
-flags_count=len(found_flags)
+found_flags = []
 
-if flags_count==0:
-     print("No obvious scam keywords found")
-elif flags_count == 1:
-    #f-string is formatted string
-    print(f"⚠️ Suspicious: Found 1 red flag -> {found_flags}")
+# 1. Check scam keywords
+for word in scam_keywords:
+  if word in message:
+    found_flags.append(word)
+
+# 2. Check suspicious links / shorteners
+for pattern in suspicious_link_patterns:
+  if pattern in message:
+    found_flags.append(f"link:{pattern}")
+
+# 3. Check for ALL CAPS shouting (common urgency trick)
+raw_check = message  # kept simple; we can add raw text check in Level 4
+flag_count = len(found_flags)
+
+if flag_count == 0:
+  print("✅ Safe: No obvious scam keywords or suspicious links found.")
+elif flag_count == 1:
+  print(f"⚠️ Suspicious: Found 1 red flag -> {found_flags}")
 else:
-  print(f"🚨 High Risk: Found {flags_count} red flags -> {found_flags}")
+  print(f"🚨 High Risk: Found {flag_count} red flags -> {found_flags}")
